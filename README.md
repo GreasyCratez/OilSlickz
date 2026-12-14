@@ -1,0 +1,74 @@
+# OilSlickz
+
+OilSlickz is a pitch-shifting regeneration effect for standalone Akai MPCs, in the style of the "rainbow machine" pedal
+type. Play anything into it and a PRIMARY voice follows it, shifted anywhere from a 4th down to a major 3rd up. A
+SECONDARY voice adds an octave below or above the primary. TRACKING sets how far the voices lag behind you, from tight to
+smeared and ambient. MAGIC feeds both voices back into themselves and each other, so every repeat is shifted again and
+the trails climb (pitch above noon) or fall (below noon), up to self-oscillation, noise and grit.
+
+![OilSlickz, PEDAL page](docs/skin-preview/OilSlickz%20-%20PEDAL%20(clean).png)
+
+The first screen is the pedal face: PITCH, PRIMARY, SECONDARY, TONE, TRACKING and MAGIC, with the ACTIVATE and MAGIC
+footswitches, and an outboard panel of our own: the expression pedal, Glide, Pitch Step (free or semitones), what
+SECONDARY adds (Octave, Fifth or Chorus), Sync (the lag in notes of the MPC tempo), Dry, Mix, Width and Level. The BENT
+page holds six circuit bends, a word-length switch and the BEND toggle.
+
+Not affiliated with or endorsed by the makers of the original hardware.
+
+**Status:** 0.1.0 (2026-12-14): built and tested offline (DSP tests pass, host_sim PASS). Not installed on an MPC yet,
+not heard on one yet.
+
+## Requirements
+
+* An MPC with MPC OS 3.10.1 or later.
+* On the MPC, set **Preferences > Enhancements (Beta) > Enable Enhancements** and **External Plugin Support**.
+
+## Install
+
+1. Copy the folder `GreasyCratez - VST - OilSlickz` into the folder `VST2 Plugins` at the root of an MPC drive.
+2. Restart the MPC.
+3. Add OilSlickz as an insert effect: **External VST Plugins > GreasyCratez > OilSlickz**.
+
+To remove OilSlickz, delete the folder.
+
+## MPC Sample (Knob FX)
+
+| Knob | Without Shift | With Shift |
+|------|---------------|------------|
+| 1 | Pitch | Primary |
+| 2 | Magic | Secondary |
+| 3 | Mix | Tracking |
+
+Program 0 (Init) is engaged with the MAGIC switch on, so all six knobs do something.
+
+## Controls
+
+| Control | What it does |
+|---------|--------------|
+| PITCH | The primary voice: a 4th down (-5 st) .. unison at noon .. a major 3rd up (+4 st). |
+| PRIMARY | The primary's level: off .. unity at about 2 o'clock .. +6 dB. |
+| SECONDARY | An octave of the primary: counter-clockwise below, clockwise above, nothing at noon. |
+| TONE | Darkens the wet path; fully clockwise is the full signal. |
+| TRACKING | The lag behind the dry: 350 ms (loose, ambient) .. 6 ms (tight), fully clockwise. |
+| MAGIC | Regeneration (with the MAGIC switch on): repeats, then ambience and flanging, then self-oscillation. |
+| ACTIVATE / MAGIC | The two footswitches, each with its LED. Off is a clean bypass. |
+| Exp Pedal / Exp On | An expression pedal that overrides PITCH, heel a 4th down, toe a 3rd up. |
+| Glide | How slowly the pitch slides to a new setting: 4 ms .. 3 s (seasick bends). |
+| Pitch Step | Free sweep, or whole semitones. |
+| Sec Voice | What SECONDARY adds: an Octave (the pedal), a Fifth, or a Chorus (a slightly detuned double). |
+| Sync | Sets TRACKING's lag in notes of the MPC tempo (1/32 .. dotted 1/4), so MAGIC repeats land on the grid. |
+| Dry, Mix, Width, Level | Ours: dry level, input to pedal mix, primary left / secondary right, output level. |
+
+## BENT
+
+Xtal (the wet clock pulled down: aliasing), Splice (hard grain splices), Address (stepped, stuttering reads), Runaway
+(the loop past unity, even with MAGIC off), Drift (the pitch sags with the input and wanders), Backwards (some grains
+play reversed), Word (Stock, 12-bit, 8-bit). Everything is inert while BEND is down.
+
+## Building
+
+Put this folder in `<sdk>/plugins/OilSlickz` of Akai's MPC Plugin SDK and run `python tools/build_all.py`.
+
+## License
+
+MIT, see LICENSE.

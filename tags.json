@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "id": "oilslickz",
+  "kind": "effect",
+  "style": "pitch-vocal",
+  "family": "Delay",
+  "tags": ["pitch-shifter", "octave", "regeneration", "feedback", "self-oscillation", "tempo-sync", "pedal-style", "circuit-bent"],
+  "clap": ["audio-effect", "pitch-shifter", "delay", "stereo"],
+  "vst3": "Fx|Pitch Shift|Delay"
+}
