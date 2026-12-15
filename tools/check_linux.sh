@@ -1,15 +1,15 @@
 #!/usr/bin/env bash
-# OilSlickz: the extra checks that need Linux (or WSL), on top of python tools/build_all.py.
+# Colorful: the extra checks that need Linux (or WSL), on top of python tools/build_all.py.
 #
 #   tools/check_linux.sh        DSP tests under ASan/UBSan, arm32 libc-import check, native .so
 #                               (and the end-to-end test of the real library, when tests/plugin_e2e.cpp exists)
 #
 # Run tools/build_all.py first (it makes the arm32 build this inspects). Needs g++, readelf and python3; zig from the
-# SDK, from $ZIG, or ~/mftools/zigpkg/ziglang/zig. The SDK is two folders up (<sdk>/plugins/OilSlickz) or $MPC_SDK.
+# SDK, from $ZIG, or ~/mftools/zigpkg/ziglang/zig. The SDK is two folders up (<sdk>/plugins/Colorful) or $MPC_SDK.
 set -euo pipefail
 PROJ="$(cd "$(dirname "$0")/.." && pwd)"
 SDK="${MPC_SDK:-$(cd "$PROJ/../.." && pwd)}"
-SLUG=oilslickz
+SLUG=colorful
 cd "$PROJ"
 ZIG="${ZIG:-$(command -v zig || echo "$HOME/mftools/zigpkg/ziglang/zig")}"
 [ -n "${PYLIB:-}" ] && export PYTHONPATH="$PYLIB${PYTHONPATH:+:$PYTHONPATH}"

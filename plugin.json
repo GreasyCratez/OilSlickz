@@ -1,14 +1,14 @@
 {
-  "name": "OilSlickz",
+  "name": "Colorful",
   "manufacturer": "GreasyCratez",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "format": "vst2",
   "kind": "effect",
   "uid": "Olsk",
   "numInputs": 2,
   "numOutputs": 2,
   "category": "Effect",
-  "shortName": "OilSlickz",
+  "shortName": "Colorful",
   "knobs": [
     { "parameter": 1, "label": "Pitch" },
     { "parameter": 6, "label": "Magic" },
@@ -19,8 +19,8 @@
     { "parameter": 3, "label": "Secondary" },
     { "parameter": 5, "label": "Tracking" }
   ],
-  "file32": "VST/oilslickz-arm32.so",
-  "file64": "VST/oilslickz-arm64.so",
+  "file32": "VST/colorful-arm32.so",
+  "file64": "VST/colorful-arm64.so",
   "description": "Pitch-shifting regeneration in the style of the rainbow-machine pedal type: a PRIMARY voice from a 4th down to a major 3rd up, a SECONDARY an octave below or above it, TRACKING lag from tight to ambient, TONE, and MAGIC regeneration that feeds both voices back into themselves and each other so the trails climb or fall in pitch, all the way to self-oscillation. ACTIVATE and MAGIC footswitches and the expression jack, plus Dry, Mix, Width, semitone steps, a fifth or chorus secondary, lag synced to the MPC tempo, Glide and a BENT page of bends.",
   "author": "GreasyCratez",
   "url": "",

@@ -1,4 +1,4 @@
-// OilSlickz.cpp - Oil Slickz: a pitch-shifting regeneration effect for standalone MPCs, after the "rainbow machine" pedal
+// Colorful.cpp - Colorful: a pitch-shifting regeneration effect for standalone MPCs, after the "rainbow machine" pedal
 // type: a PRIMARY voice from a 4th down to a major 3rd up, a SECONDARY octave above or below it, TRACKING lag, TONE and
 // MAGIC regeneration that feeds both voices back into themselves and each other, every control on the pedal's own
 // travel, plus our own output level, dry, mix, width, semitone steps, a choice of what SECONDARY adds, tempo-synced
@@ -9,7 +9,7 @@
 // The DSP lives in src/oil_engine.h, the parameters in src/oil_params.h, the defaults and programs in
 // src/oil_programs.h (all shared with the tests). This file only feeds the engine.
 //
-// Threads: Oil Slickz never calls the host (bar the preset report after a program pick, gc_preset_report.h), never
+// Threads: Colorful never calls the host (bar the preset report after a program pick, gc_preset_report.h), never
 // writes its own parameters and starts no threads. LEDs are drawn by the skin straight from the footswitch parameters.
 // prepare()/reset() can arrive on the UI thread while process() runs (host contract), so they only raise a flag and the
 // engine is reset at the start of the next block, on the audio thread. The engine allocates once, in its constructor.
@@ -31,10 +31,10 @@
 
 using namespace osp;
 
-class OilSlickz : public mpc::Plugin
+class Colorful : public mpc::Plugin
 {
 public:
-    OilSlickz() : mpc::Plugin(makeInfo())
+    Colorful() : mpc::Plugin(makeInfo())
     {
         using namespace mpc;
         auto knob = [&](const char* id, const char* name, int idx) { addParam(floatParam(id, name, 0.0f, 127.0f, defaultValue(idx), "", 0)); };
@@ -69,9 +69,9 @@ public:
         knob("b_backwards", "Backwards", kBBackwards); // some grains read backwards
         choice("b_word", "Word", { "Stock", "12-bit", "8-bit" }, kBWord);
         addParam(boolParam("b_bend", "Bend", false)); // the master toggle: down = stock
-        if (numParams() != kNumParams) mpc::log("OilSlickz: parameter count mismatch");
+        if (numParams() != kNumParams) mpc::log("Colorful: parameter count mismatch");
         for (int i = 0; i < numParams() && i < kNumParams; ++i)
-            if (param(i).def != defaultValue(i)) mpc::log("OilSlickz: parameter default mismatch");
+            if (param(i).def != defaultValue(i)) mpc::log("Colorful: parameter default mismatch");
 
         for (const ProgDef& p : programs()) addProgram(p.name, programValues(p));
     }
@@ -200,7 +200,7 @@ private:
     static mpc::PluginInfo makeInfo()
     {
         mpc::PluginInfo i;
-        i.name = "OilSlickz";
+        i.name = "Colorful";
         i.vendor = "GreasyCratez";
         i.uniqueId = MPC_FOURCC('O', 'l', 's', 'k');   // == "uid" in plugin.json
         i.version = 1000;
@@ -220,4 +220,4 @@ private:
     std::atomic<bool> resetPending_{ true };
 };
 
-GC_PLUGIN_ENTRY(OilSlickz)
+GC_PLUGIN_ENTRY(Colorful)

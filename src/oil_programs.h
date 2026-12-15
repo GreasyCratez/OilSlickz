@@ -1,5 +1,5 @@
-// oil_programs.h - Oil Slickz parameter defaults and factory programs, and how a full set of parameter values becomes
-// engine settings. Shared by the plugin (src/OilSlickz.cpp) and the tests, so the tests render the programs that ship.
+// oil_programs.h - Colorful parameter defaults and factory programs, and how a full set of parameter values becomes
+// engine settings. Shared by the plugin (src/Colorful.cpp) and the tests, so the tests render the programs that ship.
 //
 // SPDX-License-Identifier: MIT
 

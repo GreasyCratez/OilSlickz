@@ -1,12 +1,12 @@
-# OilSlickz
+# Colorful
 
-OilSlickz is a pitch-shifting regeneration effect for standalone Akai MPCs, in the style of the "rainbow machine" pedal
+Colorful (called OilSlickz until 2026-12-14) is a pitch-shifting regeneration effect for standalone Akai MPCs, in the style of the "rainbow machine" pedal
 type. Play anything into it and a PRIMARY voice follows it, shifted anywhere from a 4th down to a major 3rd up. A
 SECONDARY voice adds an octave below or above the primary. TRACKING sets how far the voices lag behind you, from tight to
 smeared and ambient. MAGIC feeds both voices back into themselves and each other, so every repeat is shifted again and
 the trails climb (pitch above noon) or fall (below noon), up to self-oscillation, noise and grit.
 
-![OilSlickz, PEDAL page](docs/skin-preview/OilSlickz%20-%20PEDAL%20(clean).png)
+![Colorful, PEDAL page](docs/skin-preview/Colorful%20-%20PEDAL%20(clean).png)
 
 The first screen is the pedal face: PITCH, PRIMARY, SECONDARY, TONE, TRACKING and MAGIC, with the ACTIVATE and MAGIC
 footswitches, and an outboard panel of our own: the expression pedal, Glide, Pitch Step (free or semitones), what
@@ -15,8 +15,15 @@ page holds six circuit bends, a word-length switch and the BEND toggle.
 
 Not affiliated with or endorsed by the makers of the original hardware.
 
-**Status:** 0.1.0 (2026-12-14): built and tested offline (DSP tests pass, host_sim PASS). Not installed on an MPC yet,
-not heard on one yet.
+**Status:** 0.2.0 (2026-12-14): renamed Colorful and a new 3D pedal skin, skin only; built and checked offline
+(DSP tests pass, validator clean, host_sim PASS) and tried on an MPC Key 61 (firmware 3.10.1.12). First public release.
+
+## Look
+
+0.2.0: the pedal as a 3D object, after the real pink-box pedal: white scalloped knobs in printed rings, a white panel
+with rainbow arcs (ours are an oil film, muted colours that drift round the arc), a script "Colorful", the Greasy.wtf
+mark, two footswitches with their LEDs. A plum control deck beside it holds the Q-Link columns and their values; press
+PEDAL again for OUTBOARD. The BENT page is a circuit board with an oil drop in the copper.
 
 ## Requirements
 
@@ -25,11 +32,11 @@ not heard on one yet.
 
 ## Install
 
-1. Copy the folder `GreasyCratez - VST - OilSlickz` into the folder `VST2 Plugins` at the root of an MPC drive.
+1. Copy the folder `GreasyCratez - VST - Colorful` into the folder `VST2 Plugins` at the root of an MPC drive.
 2. Restart the MPC.
-3. Add OilSlickz as an insert effect: **External VST Plugins > GreasyCratez > OilSlickz**.
+3. Add Colorful as an insert effect: **External VST Plugins > GreasyCratez > Colorful**.
 
-To remove OilSlickz, delete the folder.
+To remove Colorful, delete the folder.
 
 ## MPC Sample (Knob FX)
 
@@ -67,8 +74,23 @@ play reversed), Word (Stock, 12-bit, 8-bit). Everything is inert while BEND is d
 
 ## Building
 
-Put this folder in `<sdk>/plugins/OilSlickz` of Akai's MPC Plugin SDK and run `python tools/build_all.py`.
+Put this folder in `<sdk>/plugins/Colorful` of Akai's MPC Plugin SDK and run `python tools/build_all.py`.
+
+## Contact
+
+Found a bug? Open an issue here with the plugin version, your MPC model and MPC OS version.
+Anything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements:
+[Discord](https://greasy.wtf/discord). Made something with it? We love being tagged:
+[X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf),
+or post it in #show-and-tell on [Discord](https://greasy.wtf/discord).
+All GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).
 
 ## License
 
-MIT, see LICENSE.
+MIT, see LICENSE. Copyright (c) 2026 GreasyCratez.
+
+## Changes
+
+* **0.2.0** (2026-12-14): first public release. Renamed from OilSlickz to Colorful, with a new 3D pedal skin; the DSP,
+  parameters and Q-Links are unchanged from the 0.1.0 test build.
+* **0.1.0** (2026-12-14): first build as OilSlickz (internal test build, never released).

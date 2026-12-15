@@ -1,7 +1,7 @@
-// render_demo.cpp - renders a demo: a short beat with a synth riff, dry, then through a few OilSlickz programs, into
+// render_demo.cpp - renders a demo: a short beat with a synth riff, dry, then through a few Colorful programs, into
 // one stereo WAV, so the sound can be heard before the plugin is installed. Same engine and programs as the plugin.
 // Build and run (from the project folder):
-//   g++ -std=c++17 -O2 -Isrc tests/render_demo.cpp -o build/render_demo && ./build/render_demo build/oilslickz-demo.wav
+//   g++ -std=c++17 -O2 -Isrc tests/render_demo.cpp -o build/render_demo && ./build/render_demo build/colorful-demo.wav
 //
 // SPDX-License-Identifier: MIT
 #include "oil_engine.h"
@@ -75,7 +75,7 @@ static void writeWav(const char* path, const Sig& L, const Sig& R)
 
 int main(int argc, char** argv)
 {
-    const char* out = argc > 1 ? argv[1] : "build/oilslickz-demo.wav";
+    const char* out = argc > 1 ? argv[1] : "build/colorful-demo.wav";
     const char* names[] = { nullptr, "Init", "Rising Spiral", "Falling Stairs", "Octave Shimmer", "Lo-Fi Seasick",
                             "Glitch Ladder", "Dub Siren Loop", "Bent: Reverse Rain" };
     Sig L, R;

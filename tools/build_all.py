@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""OilSlickz: test, build and check everything with Akai's MPC Plugin SDK.
+"""Colorful: test, build and check everything with Akai's MPC Plugin SDK.
 
     python tools/build_all.py          DSP tests, native build, skin + previews, native + arm32 + arm64, host_sim, zip
     python tools/build_all.py test     DSP tests only
 
-Run it with a Python that has Pillow (the skin is drawn from code). The project lives in <sdk>/plugins/OilSlickz; set
+Run it with a Python that has Pillow (the skin is drawn from code). The project lives in <sdk>/plugins/Colorful; set
 MPC_SDK=/path/to/mpc-plugin-builder-sdk to build it from anywhere else. Works on Windows, macOS and Linux.
 On Linux / WSL, tools/check_linux.sh adds the sanitizer and end-to-end checks.
 """
@@ -16,8 +16,8 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 PROJ = os.path.dirname(HERE)
 SDK = os.path.abspath(os.environ.get("MPC_SDK") or os.path.join(PROJ, "..", ".."))
-NAME = "OilSlickz"
-SLUG = "oilslickz"
+NAME = "Colorful"
+SLUG = "colorful"
 
 
 def step(title, cmd, cwd=None):

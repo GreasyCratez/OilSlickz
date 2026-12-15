@@ -1,10 +1,10 @@
-"""bent_spec.py - OilSlickz's BENT page: the pitch shifter's DSP board after a circuit bender got to it (drawn by
-tools/bent_board.py, the family's shared board; this file only says what is on OilSlickz's board).
+"""bent_spec.py - Colorful's BENT page: the pitch shifter's DSP board after a circuit bender got to it (drawn by
+tools/bent_board.py, the family's shared board; this file only says what is on Colorful's board).
 
 The board is a small DSP pedal: a DSP chip runs the two shifted voices and the regeneration loop, a static RAM holds the
 2.7 s input line both voices read from, a crystal clocks the DSP, a codec does the converters, an up/down counter steps
 the RAM's read address, a window table shapes each grain's crossfade, a regulator feeds the reference, a microcontroller
-reads the pots. The bends (src/OilSlickz.cpp, src/oil_engine.h):
+reads the pots. The bends (src/Colorful.cpp, src/oil_engine.h):
   XTAL       a trimpot across the crystal                    -> the wet path's clock pulled down: it aliases
   ADDRESS    a lead lifted on the RAM's low address lines     -> stuck bits: stepped, stuttering reads
   RUNAWAY    a bodge wire from the output into the loop       -> regeneration past unity, even with MAGIC off
@@ -25,7 +25,7 @@ import math
 
 import bent_board as bb
 
-# ---- OilSlickz's own mask and mascot (added to the shared board's tables at import) -------------------------------
+# ---- Colorful's own mask and mascot (added to the shared board's tables at import) -------------------------------
 bb.MASKS.setdefault("tar", dict(sub=(16, 11, 8), pour=(54, 40, 29), hi=(70, 53, 39), hi2=(98, 76, 56),
                                 hatch=(92, 70, 51), panel=(14, 10, 8), line=(226, 216, 202),
                                 dim=(206, 192, 174), edge=(8, 5, 3), bevel=(88, 66, 48)))
@@ -165,7 +165,7 @@ def on_tape(d, lyr):
         bb.leads(d, (x + 12, 464), (x + 16, 476), 2)
 
 
-PRODUCT = "OilSlickz"
+PRODUCT = "Colorful"
 TABS = ["PEDAL", "BENT"]
 ACTIVE = 1
 DEMO = {"Xtal": (0.30, "30 %"), "Address": (0.0, "Off"), "Runaway": (0.20, "20 %"), "Backwards": (0.45, "45 %"),
@@ -173,7 +173,7 @@ DEMO = {"Xtal": (0.30, "30 %"), "Address": (0.0, "Off"), "Runaway": (0.20, "20 %
 
 SPEC = dict(
     mask="tar",
-    title="OILSLICKZ",
+    title="COLORFUL",
     rev="REV GC-77",
     mascot=("oildrop", 452, 392, 0.9),
     seed=77,

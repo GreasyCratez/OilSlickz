@@ -1,4 +1,4 @@
-// oil_params.h - Oil Slickz parameter list.
+// oil_params.h - Colorful parameter list.
 //
 // SPDX-License-Identifier: MIT
 //

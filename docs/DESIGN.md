@@ -1,4 +1,4 @@
-# OilSlickz design notes
+# Colorful design notes (was OilSlickz until 2026-12-14)
 
 ## What it follows
 
@@ -20,7 +20,7 @@ The "rainbow machine" pedal type: a polyphonic pitch shifter with regeneration. 
 
 * The Z-Series FX (OpenMPC) "Prismatic" model has the same six knob names. It is mono, its PITCH runs ±12 st, it uses
   TRACKING as a modulation speed, its SECOND is a vibrato voice rather than an octave, its dry sits at 0.6, and its
-  feedback does not cross-feed the voices. OilSlickz follows the manuals instead on every one of those points.
+  feedback does not cross-feed the voices. Colorful follows the manuals instead on every one of those points.
 * GreasyCratez's own TireFirez (delay-line shifter with feedback), Bathhouse (stepped pitch-shift delay) and
   RainDropletz (pitch-shifted delay) are neighbours; none has the octave secondary or the climbing cross-fed trails.
 
@@ -50,3 +50,36 @@ Pitch within 4 cents from -5 to +4 st; secondary octave / fifth within 1 cent; t
 MAGIC repeats climb 557 -> 883 Hz at +4 st and fall 331 -> 185 Hz at -5 st; defaults +1.5 dB from bypass; every
 non-oscillating program between +0.1 and +2.7 dB and under 0.83 peak; 30 s fuzz finite; about 0.4 % of real time on a
 desktop CPU (the MPC will be several times that).
+
+## Rename and reskin 2026-12-14 (0.2.0): Colorful, the real pedal in 3D
+
+Asked for by the user on 2026-12-14: "Following the steps you took with Junkz and Howlz can you redo the UI on
+OilSlickz?" and, mid-way, "can we rename this to Colorful?". The name is the user's own, so it counts as confirmed.
+Route: handbook `references/pedal-3d-process.md`. Skin and name only: no DSP, parameter or Q-Link change
+(`skins/Q-Links.json` is byte-identical to 0.1.0, checked with `cmp`). The uid `Olsk` and every parameter id stay
+(rename rule); the slug is now `colorful`, the folder `plugins/Colorful/`. The GitHub repo is still
+`GreasyCratez/OilSlickz` (not renamed; GitHub redirects after a rename).
+
+Reference: the maker's straight-down product photo, viewed in a browser and kept as screenshots in
+`briefs/Colorful-ref/` (never shipped).
+
+| Part | Real pedal | Ours |
+|---|---|---|
+| Box | pink enamel, white top panel | the same, a 3D box rendered in Blender |
+| Knobs | white scalloped knobs in printed pink rings, two rows of three | the same; the pointer is a live film strip |
+| Arcs | pink-on-white rainbow arcs behind the lower knobs | **our spin: an oil film**, muted interference colours drifting round the arcs |
+| Wordmark | white script | white script spelling "Colorful", drawn stroke by stroke (`face_paint.py` glyphs; no font matched) |
+| Maker's name | printed under the script | the Greasy.wtf mark |
+| Footswitches | two chrome nuts, black caps | the same; LEDs above them light with ACTIVATE and MAGIC |
+
+Files: `tools/face_geom.py` (positions), `tools/face_paint.py` (the flat print, `chassis/face.png`),
+`tools/render_pedal.py` (Blender: `blender -b -P tools/render_pedal.py`, writes `chassis/pedal.png` and
+`chassis/anchors.json`), `tools/make_skin.py` (live parts, control deck, Q-Links, previews). `build_all.py` never calls
+Blender. Screen: the pedal on the left, a plum control deck on the right holding the unchanged Q-Link columns (PEDAL:
+Pitch / Tone / Activate, Primary / Tracking, Secondary / Magic / Magic On; second press of PEDAL, OUTBOARD: the EXP
+jack, Glide and Pitch Step, Sync and Sec Voice, Dry / Mix / Width / Level). BENT untouched except its title.
+
+Still different: the real script is thin, ours thicker; the real arcs run lower behind the lettering. Built
+2026-12-14: build_all clean (validator 0 errors, 1 old warning for the Knob FX label "Secondary"; host_sim 20 PASS),
+desktop snap OK. Not seen on an MPC screen yet. The Key 61 still has the 0.1.0 test build under the old name OilSlickz
+(same uid); remove it before installing Colorful.

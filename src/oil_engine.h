@@ -1,4 +1,4 @@
-// oil_engine.h - Oil Slickz DSP: a pitch-shifting regeneration effect in the style of the "rainbow machine" pedal type.
+// oil_engine.h - Colorful DSP: a pitch-shifting regeneration effect in the style of the "rainbow machine" pedal type.
 //
 // SPDX-License-Identifier: MIT
 //

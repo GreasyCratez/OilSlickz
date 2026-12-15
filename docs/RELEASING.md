@@ -1,4 +1,4 @@
-# Releasing OilSlickz
+# Releasing Colorful
 
 How a version goes from this folder to the [OpenMPC catalog](https://open-mpc.github.io/) and its Plugin Manager.
 The rules come from [open-mpc/mpc-vst-plugins](https://github.com/open-mpc/mpc-vst-plugins) (`docs/CATALOG.md`,
@@ -7,15 +7,15 @@ something here disagrees: theirs win.
 
 | | |
 |---|---|
-| Catalog id | `oilslickz` (never changes) |
-| Repo | [GreasyCratez/OilSlickz](https://github.com/GreasyCratez/OilSlickz) |
-| Catalog entry | [catalog/oilslickz.json](../catalog/oilslickz.json), the file that goes into `catalog/plugins/` upstream |
+| Catalog id | `colorful` (never changes) |
+| Repo | [GreasyCratez/OilSlickz](https://github.com/GreasyCratez/OilSlickz) (the GitHub repo keeps its old name until it is renamed) |
+| Catalog entry | [catalog/colorful.json](../catalog/colorful.json), the file that goes into `catalog/plugins/` upstream |
 | Tag | `v<version>`, e.g. `v0.1.2` |
 | Licence | MIT ([LICENSE](../LICENSE)); `release.py` copies it into every zip |
 
 ## Never change
 
-The plugin `uid` (`Strz`), the `.so` name (`oilslickz`), the catalog id, the parameter ids, the order of the
+The plugin `uid` (`Olsk`), the `.so` name (`colorful`), the catalog id, the parameter ids, the order of the
 parameters (only add at the end) and the MPC Sample Knob FX mapping in `plugin.json`.
 Versions are `X.Y.Z`: Z for fixes, Y for new parameters or pages, X only if parameter indices ever change.
 
@@ -27,18 +27,18 @@ Versions are `X.Y.Z`: Z for fixes, Y for new parameters or pages, X only if para
    `{ "version": "0.1.2", "device": "MPC Key 61", "firmware": "3.10.1.12", "date": "YYYY-MM-DD" }`.
    `version` must be the release you are about to publish. A 64-bit MPC test needs `(Gen2)` in `device`.
    No device test means the plugin lists as Listed (no badge), not Verified. Never record a test that did not happen.
-4. **Screenshot.** `docs/screenshots/oilslickz.png` shows the plugin's MPC page (2:1 is ideal, e.g. 1280 x 640), with no
-   manufacturer names or logos. Pin the `screenshot` URL in `catalog/oilslickz.json` to the new tag.
-5. **Release files.** `python tools/release.py` checks the catalog entry, then makes `release/oilslickz/`:
-   `OilSlickz-<v>-mpc-armv7.zip` (32-bit MPCs), `OilSlickz-<v>-mpc-aarch64.zip` (64-bit MPCs),
-   `OilSlickz-<v>-mpc-sdk.zip` (one folder for copying by hand), `SHA256SUMS.txt`, `catalog_check.txt` (must say
+4. **Screenshot.** `docs/screenshots/colorful.png` shows the plugin's MPC page (2:1 is ideal, e.g. 1280 x 640), with no
+   manufacturer names or logos. Pin the `screenshot` URL in `catalog/colorful.json` to the new tag.
+5. **Release files.** `python tools/release.py` checks the catalog entry, then makes `release/colorful/`:
+   `Colorful-<v>-mpc-armv7.zip` (32-bit MPCs), `Colorful-<v>-mpc-aarch64.zip` (64-bit MPCs),
+   `Colorful-<v>-mpc-sdk.zip` (one folder for copying by hand), `SHA256SUMS.txt`, `catalog_check.txt` (must say
    `OK` twice) and `catalog-pr.md` (the pull-request text). It uses open-mpc's own tools, pinned in `OPENMPC_COMMIT`;
    move the pin to open-mpc's current `main` before each release.
 6. **Commit, tag, push.** Commit, then `git tag v<version>` and push the branch and the tag.
 7. **GitHub release.** Make a release from the tag (not a draft, not a prerelease, unless it is a beta) and attach all
    three zips **before** opening the catalog pull request, or the catalog's CI finds nothing.
 8. **Catalog pull request.** In your fork of `open-mpc/mpc-vst-plugins`, make a topic branch (not `main`), copy
-   `catalog/oilslickz.json` to `catalog/plugins/oilslickz.json`, and open the pull request with `catalog-pr.md` as its
+   `catalog/colorful.json` to `catalog/plugins/colorful.json`, and open the pull request with `catalog-pr.md` as its
    text. One entry per pull request, and nothing outside `catalog/plugins/`. Tick the template's boxes honestly.
 
 ## Catalog rules worth remembering
