@@ -1,5 +1,7 @@
 # Colorful
 
+![Colorful](docs/screenshots/colorful.png)
+
 Colorful (called OilSlickz until 2026-12-14) is a pitch-shifting regeneration effect for standalone Akai MPCs, in the style of the "rainbow machine" pedal
 type. Play anything into it and a PRIMARY voice follows it, shifted anywhere from a 4th down to a major 3rd up. A
 SECONDARY voice adds an octave below or above the primary. TRACKING sets how far the voices lag behind you, from tight to
@@ -15,7 +17,8 @@ page holds six circuit bends, a word-length switch and the BEND toggle.
 
 Not affiliated with or endorsed by the makers of the original hardware.
 
-**Status:** 0.2.0 (2026-12-14): renamed Colorful and a new 3D pedal skin, skin only; built and checked offline
+**Status:** 0.2.1 (2026-12-31) adds the butcher-block desk behind the pedal pages, skin only, tested
+on the MPC Key 61. 0.2.0 (2026-12-14): renamed Colorful and a new 3D pedal skin, skin only; built and checked offline
 (DSP tests pass, validator clean, host_sim PASS) and tried on an MPC Key 61 (firmware 3.10.1.12). First public release.
 
 ## Look
@@ -92,6 +95,7 @@ MIT, see LICENSE. Copyright (c) 2026 GreasyCratez.
 
 ## Changes
 
+* **0.2.1** (2026-12-31): skin only; both pedal pages lie on a butcher-block desk. Tested on the MPC Key 61.
 * **0.2.0** (2026-12-14): first public release. Renamed from OilSlickz to Colorful, with a new 3D pedal skin; the DSP,
   parameters and Q-Links are unchanged from the 0.1.0 test build.
 * **0.1.0** (2026-12-14): first build as OilSlickz (internal test build, never released).

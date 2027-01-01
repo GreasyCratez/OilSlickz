@@ -13,6 +13,9 @@ perspective from the anchors), both LEDs (lit while their switch is on) and both
 The CONTROL DECK on the right holds the Q-Link columns. PEDAL (fnKey 0, first press): A Pitch / Tone / Activate,
 B Primary / Tracking, C Secondary / Magic / Magic On. OUTBOARD (fnKey 0, second press; ours, not on the pedal):
 E Exp Pedal / Glide / Pitch Step / Exp On, F Sync / Sec Voice, G Dry / Mix / Width / Level. Both show the same pedal.
+0.2.1: both pedal pages lie on the butcher-block desk (tools/chassis/desk.png, tools/desk_wood.py) with wood showing
+round the deck; the pedal is at 95 %. BENT is untouched.
+
 BENT (fnKey 1): tools/bent_board.py + tools/bent_spec.py, untouched. Q-Links.json is byte-identical to 0.1.0.
 
 No maker name, logo, product name or copied artwork anywhere.
@@ -106,19 +109,30 @@ with open(os.path.join(CHASSIS, "anchors.json"), encoding="utf-8") as _f:
     ANCH = json.load(_f)
 FACE_S = 84                                # a face knob's film strip cell (pointer only)
 
-# The deck: right of the pedal
-PX, PY, PW, PH = 484, 8, 788, 612
+MARGIN = 22                               # wood showing round the deck
+GAP = 22                                  # wood between the pedal and the deck
+
+
+def _pedal_right():
+    """The pedal's right-most solid pixel on the screen, read off the plate."""
+    a = np.asarray(Image.open(os.path.join(CHASSIS, "pedal.png")).convert("RGBA"))[..., 3]
+    return int(np.where((a > 200).any(axis=0))[0].max())
+
+
+# The deck: right of the pedal, on the desk
+PX, PY = _pedal_right() + GAP, MARGIN
+PW, PH = W - MARGIN - PX, HT - 2 * MARGIN
 CCOLS = [PX + PW // 6, PX + PW // 2, PX + PW - PW // 6]        # column centres: 615, 878, 1141
 CELL_W = 188
 QPAD = 8
 VAL_W = 128
 
 # PEDAL deck: knob cells, then a switch cell
-P_ROWS = (92, 244, 396)
+P_ROWS = tuple(PY + 82 + 138 * i for i in range(3))
 P_KNOB, P_TOP, P_PDY, P_VH = 64, 18, 22, 20                    # cell height = 18 + 64 + 22 + 20 = 124
 # OUTBOARD deck: four rows
-O_ROWS = (92, 204, 316, 428)
-O_KNOB, O_TOP, O_PDY, O_VH = 54, 18, 20, 18                    # cell height = 110
+O_ROWS = tuple(PY + 80 + 104 * i for i in range(4))
+O_KNOB, O_TOP, O_PDY, O_VH = 50, 17, 18, 18                    # cell height = 103
 O_VAL_W = 118
 SEG_W, SEG_H = 204, 40
 OPILL_W, OPILL_H = 160, 46
@@ -706,17 +720,32 @@ def knob_scale(p, cx, cy, size, bipolar):
                width=2.0 if noon else 1.0, fill=PINK if noon else DIM2)
 
 
+def desk():
+    """Behind everything: the butcher-block desk, lit like the pedal (tools/chassis/desk.png, render_pedal.py --desk)."""
+    im = Image.open(os.path.join(CHASSIS, "desk.png")).convert("RGBA")
+    if im.size != (W, HT):
+        raise ValueError("tools/chassis/desk.png must be %dx%d" % (W, HT))
+    return im
+
+
+def lay_panel(im, pan, x, y):
+    """Lay the deck on the desk: a tight contact shadow and a wider soft one, thrown right and down like the pedal's."""
+    a = pan.getchannel("A")
+    for dx, dy, blur, alpha in ((2, 3, 2.5, 150), (7, 10, 13, 115)):
+        sh = Image.new("RGBA", im.size, (0, 0, 0, 0))
+        sh.paste((18, 10, 4, alpha), (x + dx, y + dy), a)
+        im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(blur)))
+    im.alpha_composite(pan, (x, y))
+
+
 def draw_deck_page(sub):
     """sub 0: PEDAL deck, 1: OUTBOARD deck. The same rendered pedal on the left of both."""
     plate = Image.open(os.path.join(CHASSIS, "pedal.png")).convert("RGBA")
     if plate.size != (W, HT):
         raise ValueError("tools/chassis/pedal.png must be %dx%d" % (W, HT))
-    im = plate.copy()
-    panel = deck_panel(PW, PH)
-    sh = Image.new("RGBA", (W, HT), (0, 0, 0, 0))
-    sh.paste((0, 0, 0, 190), (PX - 5, PY + 7), panel.getchannel("A"))
-    im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(9)))
-    im.alpha_composite(panel, (PX, PY))
+    im = desk()
+    im.alpha_composite(plate)                    # before the deck: its shadow must not dim the deck's labels
+    lay_panel(im, deck_panel(PW, PH), PX, PY)
     sc = screw(14)
     for sx, sy in ((PX + 20, PY + 20), (PX + PW - 20, PY + 20), (PX + 20, PY + PH - 20), (PX + PW - 20, PY + PH - 20)):
         im.alpha_composite(sc, (sx - 7, sy - 7))
@@ -745,24 +774,24 @@ def draw_deck_page(sub):
     title = "THE PEDAL" if sub == 0 else "OUTBOARD"
     p.text((PX + 30, PY + 32), title, 26, WHITE, track=2.0, anchor="lm", path=FONT_ARCHIVO)
     p.text((PX + PW - 30, PY + 34), "Q-LINK COLUMNS", 15, DIM, track=1.8, anchor="rm", path=FONT_SEMI)
-    p.line([(PX + 26, PY + 52), (PX + PW - 26, PY + 52)], width=1.2, fill=DIM2)
+    p.line([(PX + 26, PY + 50), (PX + PW - 26, PY + 50)], width=1.2, fill=DIM2)
     for c, spec in enumerate(spec_cols):
-        p.text((CCOLS[c], PY + 64), spec["title"], 15, PINK, track=2.2, weight="ExtraBold")
+        p.text((CCOLS[c], PY + 62), spec["title"], 15, PINK, track=2.2, weight="ExtraBold")
     for dx in ((CCOLS[0] + CCOLS[1]) // 2, (CCOLS[1] + CCOLS[2]) // 2):          # dotted dividers
-        for yy in range(PY + 74, PY + 530, 9):
+        for yy in range(PY + 74, PY + 505, 9):
             p.disc(dx, yy, 1.0, mix(INK, SILVER_DIM, 0.45))
     if sub == 0:
         cx = CCOLS[1]
-        dp = [(cx + 8.5 * x_, 412 - 8.5 * y_) for x_, y_ in [(math.cos(math.tau * i / 48) * (1.0 - 0.55 * max(0.0, math.sin(math.tau * i / 48))),
+        dp = [(cx + 8.5 * x_, PY + 380 - 8.5 * y_) for x_, y_ in [(math.cos(math.tau * i / 48) * (1.0 - 0.55 * max(0.0, math.sin(math.tau * i / 48))),
                                                           math.sin(math.tau * i / 48) * (1.55 if math.sin(math.tau * i / 48) > 0 else 1.0)) for i in range(48)]]
         p.d.polygon([(x_ * PS, y_ * PS) for x_, y_ in dp], fill=rgba(DROP))
         for i, t in enumerate(("MAGIC only works while", "its footswitch is on.", "Hold either footswitch to", "use it only while held.")):
-            p.text((cx, 440 + i * 22), t, 15, DIM, track=0.5, path=FONT_MED)
+            p.text((cx, PY + 408 + i * 22), t, 15, DIM, track=0.5, path=FONT_MED)
         lines = ["ACTIVATE bypasses the whole pedal. MAGIC feeds both voices back into each other:",
                  "near full the trails climb or fall by themselves. TONE rolls the top off the wet path.",
                  "Press PEDAL again for OUTBOARD: the jack and the parts that are ours."]
     else:
-        sx, sy = CCOLS[1], 420
+        sx, sy = CCOLS[1], PY + 398
         p.rect([sx - 82, sy - 58, sx + 82, sy + 58], radius=14, outline=PINK, width=1.6)
         p.rect([sx - 76, sy - 52, sx + 76, sy + 52], radius=10, outline=mix(INK, PINK, 0.35), width=1.0)
         p.text((sx, sy - 26), "OUTBOARD", 17, PINK, track=3.5, weight="ExtraBold")
@@ -772,7 +801,7 @@ def draw_deck_page(sub):
                  "PITCH STEP Semi moves PITCH and EXP PEDAL in semitones. SEC VOICE picks what SECONDARY adds.",
                  "DRY, MIX, WIDTH and LEVEL are ours. Press PEDAL for the pedal."]
     for i, t in enumerate(lines):
-        p.text((PX + PW / 2, 557 + i * 20), t, 15, SILVER, track=0.3, path=FONT_MED)
+        p.text((PX + PW / 2, PY + PH - 66 + i * 17), t, 15, SILVER, track=0.3, path=FONT_MED)
     im.alpha_composite(p.flat())
     return im
 
@@ -872,7 +901,7 @@ def build_tui(cell_defs):
     tabs = []
     for name, fk, sub, widgets, bg, rects in pages:
         tabs.append(obj(("version", 1), ("tabName", name), ("fnKeyIndex", fk), ("fnKeySubIndex", sub),
-                        ("componentDefinition", component_definition([], children_for(widgets), bgc, bg_image=bg)),
+                        ("componentDefinition", component_definition([], children_for(widgets), "ff5e4330", bg_image=bg)),
                         ("qlinkBoundsData", rects)))
     defs = list(cell_defs.items())
     defs.append(("knob overlay", overlay_component("KnobOverlay", knob_overlay_data(False), bgc)))
